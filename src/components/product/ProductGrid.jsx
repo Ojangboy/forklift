@@ -1,97 +1,62 @@
-import React from 'react';
 import ProductCard from './ProductCard';
 
 /**
- * Grid layout to show a filtered list of Forklifts.
- *
- * @param {Object} props
- * @param {Array} props.products - List of forklift products
- * @param {string} props.activeCategory - Selected category ID (all, diesel, electric, gasoline)
- * @param {string} props.selectedCapacity - Filter capacity ('all', '3', '5', '10', '15')
- * @param {string} props.selectedBrand - Filter brand ('all', 'Toyota', 'Mitsubishi', etc.)
- * @param {string} props.selectedStatus - Filter status ('all', 'Tersedia')
- * @param {Function} props.onViewDetail - Callback when viewing specs
- * @param {Function} props.onBook - Callback when renting unit
+ * Grid 3 kolom responsif (1 kolom mobile, 2 kolom tablet, 3 kolom desktop).
  */
 export default function ProductGrid({
   products = [],
   activeCategory = 'all',
-  selectedCapacity = 'all',
-  selectedBrand = 'all',
-  selectedStatus = 'all',
+  searchQuery = '',
   onViewDetail,
-  onBook
+  onResetFilter
 }) {
-  
-  // Filter products based on selections
-  const filteredProducts = products.filter((prod) => {
-    // 1. Category Filter
-    if (activeCategory !== 'all') {
-      const matchCat = prod.fuelType.toLowerCase().includes(activeCategory);
-      if (!matchCat) return false;
-    }
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-    // 2. Capacity Filter
-    if (selectedCapacity !== 'all') {
-      if (Number(prod.capacity) !== Number(selectedCapacity)) {
-        return false;
-      }
-    }
+  const filteredProducts = products.filter((product) => {
+    const matchCategory =
+      activeCategory === 'all' || product.category === activeCategory;
 
-    // 3. Brand Filter
-    if (selectedBrand !== 'all') {
-      if (prod.brand !== selectedBrand) {
-        return false;
-      }
-    }
+    const matchSearch =
+      !normalizedQuery ||
+      product.name.toLowerCase().includes(normalizedQuery) ||
+      product.shortDesc.toLowerCase().includes(normalizedQuery);
 
-    // 4. Status Filter
-    if (selectedStatus !== 'all') {
-      if (prod.status !== selectedStatus) {
-        return false;
-      }
-    }
-
-    return true;
+    return matchCategory && matchSearch;
   });
 
   if (filteredProducts.length === 0) {
     return (
-      <div style={{
-        padding: '60px 20px',
-        border: '1px dashed #d1d5db',
-        borderRadius: '8px',
-        textAlign: 'center',
-        backgroundColor: '#ffffff',
-        width: '100%'
-      }}>
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '12px' }}>
-          <circle cx="12" cy="12" r="10" />
-          <line x1="8" y1="12" x2="16" y2="12" />
-        </svg>
-        <h4 style={{ margin: '0 0 4px 0', color: '#111827', fontSize: '16px', fontWeight: '600' }}>
-          Tidak Ada Unit Forklift Cocok
-        </h4>
-        <p style={{ margin: 0, color: '#6b7280', fontSize: '13.5px' }}>
-          Silakan reset filter atau hubungi CS kami untuk memeriksa ketersediaan unit kustom.
+      <div className="bg-white border border-dashed border-slate-300 rounded-xl py-16 px-6 text-center">
+        <span className="material-symbols-outlined text-4xl text-slate-400 mb-3 block">
+          inventory_2
+        </span>
+        <h3 className="font-display text-lg font-bold text-[#0b152d] mb-1">
+          Produk Tidak Ditemukan
+        </h3>
+        <p className="text-sm text-slate-600 mb-5">
+          Tidak ada unit forklift yang sesuai dengan kategori atau kata kunci pencarian saat ini.
         </p>
+        {onResetFilter && (
+          <button
+            type="button"
+            onClick={onResetFilter}
+            className="inline-flex items-center gap-2 bg-[#0b152d] hover:bg-[#132042] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
+          >
+            <span className="material-symbols-outlined text-[16px]">refresh</span>
+            <span>Tampilkan Semua Produk</span>
+          </button>
+        )}
       </div>
     );
   }
 
   return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-      gap: '20px',
-      width: '100%'
-    }}>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {filteredProducts.map((product) => (
         <ProductCard
           key={product.id}
           product={product}
           onViewDetail={onViewDetail}
-          onBook={onBook}
         />
       ))}
     </div>

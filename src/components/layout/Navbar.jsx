@@ -1,15 +1,30 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 /**
  * Main Navbar from Stitch Template
  */
-export default function Navbar() {
+export default function Navbar({ currentPage = 'home', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isProductSection =
+    currentPage === 'product' || currentPage === 'product-detail';
+
+  const handleNavClick = (e, page, sectionId = null) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (onNavigate) {
+      onNavigate(page, sectionId);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a className="flex items-center gap-3 group" href="#">
+        <a
+          className="flex items-center gap-3 group"
+          href="#"
+          onClick={(e) => handleNavClick(e, 'home')}
+        >
           <img
             alt="SewaForklift Logo"
             className="h-11 w-auto object-contain rounded"
@@ -22,10 +37,38 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#0b152d]">
-          <a className="hover:text-[#f97316] transition-colors" href="#">Home</a>
-          <a className="hover:text-[#f97316] transition-colors" href="#product">Product</a>
-          <a className="hover:text-[#f97316] transition-colors" href="#services">Our Services</a>
-          <a className="hover:text-[#f97316] transition-colors" href="#contact">Contact</a>
+          <a
+            className={`transition-colors hover:text-[#f97316] ${
+              currentPage === 'home' ? 'text-[#f97316]' : ''
+            }`}
+            href="#"
+            onClick={(e) => handleNavClick(e, 'home')}
+          >
+            Home
+          </a>
+          <a
+            className={`transition-colors hover:text-[#f97316] ${
+              isProductSection ? 'text-[#f97316]' : ''
+            }`}
+            href="#product"
+            onClick={(e) => handleNavClick(e, 'product')}
+          >
+            Product
+          </a>
+          <a
+            className="hover:text-[#f97316] transition-colors"
+            href="#services"
+            onClick={(e) => handleNavClick(e, 'home', 'services')}
+          >
+            Our Services
+          </a>
+          <a
+            className="hover:text-[#f97316] transition-colors"
+            href="#contact"
+            onClick={(e) => handleNavClick(e, 'home', 'contact')}
+          >
+            Contact
+          </a>
         </nav>
 
         {/* Action Button */}
@@ -33,6 +76,7 @@ export default function Navbar() {
           <a
             className="inline-flex items-center gap-2 bg-[#f97316] hover:bg-[#ea580c] text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow transition-all duration-150 active:scale-[0.99]"
             href="#contact"
+            onClick={(e) => handleNavClick(e, 'home', 'contact')}
           >
             <span className="material-symbols-outlined text-[18px]">chat</span>
             <span>Hubungi Kami</span>
@@ -56,30 +100,34 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
           <a
-            className="block text-sm font-semibold text-[#0b152d] hover:text-[#f97316] py-2"
+            className={`block text-sm font-semibold hover:text-[#f97316] py-2 ${
+              currentPage === 'home' ? 'text-[#f97316]' : 'text-[#0b152d]'
+            }`}
             href="#"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, 'home')}
           >
             Home
           </a>
           <a
-            className="block text-sm font-semibold text-[#0b152d] hover:text-[#f97316] py-2"
+            className={`block text-sm font-semibold hover:text-[#f97316] py-2 ${
+              isProductSection ? 'text-[#f97316]' : 'text-[#0b152d]'
+            }`}
             href="#product"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, 'product')}
           >
             Product
           </a>
           <a
             className="block text-sm font-semibold text-[#0b152d] hover:text-[#f97316] py-2"
             href="#services"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, 'home', 'services')}
           >
             Our Services
           </a>
           <a
             className="block text-sm font-semibold text-[#0b152d] hover:text-[#f97316] py-2"
             href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleNavClick(e, 'home', 'contact')}
           >
             Contact
           </a>
