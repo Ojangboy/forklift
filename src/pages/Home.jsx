@@ -220,7 +220,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <a
                   className="inline-flex items-center justify-center gap-2 bg-[#f97316] hover:bg-[#ea580c] active:bg-[#c2410c] text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-lg shadow-orange-950/30 transition-all active:scale-[0.98]"
-                  href="#product"
+                  href="#/product"
                 >
                   <span className="material-symbols-outlined text-[20px]">
                     forklift
@@ -229,7 +229,7 @@ export default function Home() {
                 </a>
                 <a
                   className="inline-flex items-center justify-center gap-2 bg-[#132042]/90 hover:bg-[#1a2c5a] text-white border border-[#1e305e] text-sm font-semibold px-6 py-3.5 rounded-lg transition-all"
-                  href="#contact"
+                  href="#/contact"
                 >
                   <span className="material-symbols-outlined text-[#f97316] text-[20px]">
                     support_agent
