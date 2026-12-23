@@ -24,7 +24,7 @@ const servicesData = [
     title: "Penjualan Forklift Baru",
     description:
       "Menyediakan berbagai tipe forklift elektrik Zowell (Reach Truck, Stacker, Pallet Mover, VNA, Towing Tractor) dengan garansi resmi.",
-    image: "/images/products/Zowell Reach Truck FRA - 1.jpg",
+    image: `${import.meta.env.BASE_URL}images/products/Zowell Reach Truck FRA - 1.jpg`,
     icon: ShoppingCart,
     isDark: false,
   },
@@ -33,7 +33,7 @@ const servicesData = [
     title: "Rental Forklift",
     description:
       "Layanan sewa forklift & reach truck harian, bulanan, hingga kontrak tahunan dengan unit prima siap operasional untuk kebutuhan gudang dan industri.",
-    image: "/images/products/Zowell Electric Stacker XE Series - 1.jpg",
+    image: `${import.meta.env.BASE_URL}images/products/Zowell Electric Stacker XE Series - 1.jpg`,
     icon: Truck,
     isDark: true,
   },
@@ -42,7 +42,7 @@ const servicesData = [
     title: "Service Berkala",
     description:
       "Perawatan rutin dan inspeksi menyeluruh oleh teknisi berpengalaman untuk menjaga performa baterai lithium-ion dan sistem hidrolik tetap optimal.",
-    image: "/images/products/Zowell Man Down VNA - 1.jpg",
+    image: `${import.meta.env.BASE_URL}images/products/Zowell Man Down VNA - 1.jpg`,
     icon: Wrench,
     isDark: false,
   },
@@ -51,7 +51,7 @@ const servicesData = [
     title: "Spare Part Original",
     description:
       "Ketersediaan suku cadang asli dan komponen elektrikal Zowell yang terjamin kualitasnya untuk meminimalkan downtime operasional.",
-    image: "/images/products/Zowell Reach Truck Pantograph RRE 115 - 1.png",
+    image: `${import.meta.env.BASE_URL}images/products/Zowell Reach Truck Pantograph RRE 115 - 1.png`,
     icon: Settings,
     isDark: true,
   },
@@ -60,7 +60,7 @@ const servicesData = [
     title: "Trade In",
     description:
       "Program tukar tambah unit forklift lama Anda dengan unit forklift elektrik terbaru dengan penawaran harga terbaik dan proses cepat.",
-    image: "/images/products/Zowell Electric Towing Tractor - 1.jpg",
+    image: `${import.meta.env.BASE_URL}images/products/Zowell Electric Towing Tractor - 1.jpg`,
     icon: RefreshCw,
     isDark: false,
   },
@@ -69,7 +69,7 @@ const servicesData = [
     title: "Kontrak Service",
     description:
       "Solusi pemeliharaan terencana jangka panjang dengan prioritas kunjungan teknisi, laporan berkala, dan efisiensi biaya perawatan armada.",
-    image: "/images/products/pallet-mover - 1.jpg",
+    image: `${import.meta.env.BASE_URL}images/products/pallet-mover - 1.jpg`,
     icon: FileCheck,
     isDark: true,
   },
@@ -144,7 +144,7 @@ const OurServices = ({ onNavigateContact, onNavigateProduct }) => {
                   {/* Thumbnail Image */}
                   <div className="w-full h-48 mb-6 overflow-hidden rounded-xl bg-slate-200">
                     <img
-                      src={service.image}
+                      src={encodeURI(service.image)}
                       alt={service.title}
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                       loading="lazy"
@@ -309,3 +309,6 @@ export default function App() {
     </div>
   );
 }
+```[cite: 2]
+
+Tinggal *copy-paste* dan timpa isi `App.jsx` kamu dengan kode di atas, lalu *commit* dan *push* ke GitHub.
