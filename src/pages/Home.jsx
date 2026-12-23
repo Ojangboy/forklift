@@ -1,35 +1,41 @@
 import React, { useState, useRef, useEffect } from "react";
 
+const asset = (path) => {
+  if (!path) return "";
+  const cleanPath = path.replace(/^\/+/, "");
+  return encodeURI(`${import.meta.env.BASE_URL}${cleanPath}`);
+};
+
 const unitList = [
   {
     id: "reach-truck",
     title: "Electric Reach Truck",
     bg: "bg-slate-100",
-    img: "https://lh3.googleusercontent.com/aida/AEtjO1UAviHuACwQ9jwIQZyOD-nGsqcA2yl8Nz-jCeoHeGWjg0jl0o-U-K5u47kzHX7C8-AhZyL4TMHSvU8TZZ7SP6ASSxzecaEpPLcFcturqbHgCCGgogiGeJ20SauGurbxV1V0M9jNT_PdRvBPIkR5q_AxRXGLObFHnBXLFhCrH36QKmp0667k8NOnh_P2ydOvuy9JvHHx6v-QxpCbEqitpL5j-jHBd9YTpBY8tV8zoFjKj8hNM0n80sP5STc",
+    img: asset("images/products/Zowell Reach Truck FRA - 1.jpg"),
   },
   {
     id: "diesel-terrain",
     title: "Heavy Diesel Rough Terrain",
     bg: "bg-slate-100",
-    img: "https://lh3.googleusercontent.com/aida/AEtjO1VAsS7_8AGOhGoj2tSOqvIh1Un30Vuu90UH-121dNqAJ9Idg2mtp8rS2-nyeq3vzp2uLYn4_PhuF0UNUKHpCmvRTzzFxqjHLu4YBTJSBPotfx8rkLUDYPm06qtCzSRu2qKvmk6cRo0DKTfsZbwQddpv4LJW3g9qKNy3VEDLlDVhA41V_4s2FMX1LCrV_y31clMBF9IFZFMvnzTJHaBP-TlFZpBkzxxNDB6OorTj6SPfl-hFFqkP6S_SYIw",
+    img: asset("images/products/Zowell Man Down VNA - 1.jpg"),
   },
   {
     id: "electric-counterbalance",
     title: "Electric Counterbalance Forklift",
     bg: "bg-slate-900",
-    img: "https://lh3.googleusercontent.com/aida/AEtjO1WLXfbtQDE6oGHBFJn0DvHIq62DyA208paCZ1VH7d6f9wpM_9rGF_HuHOmBZLQlOcuC853rNmOwtdbpVgrtj-gGiEZeBGsJrF6l7ze3TRGiZKvCU0i-SWGV5LJXnUC5PDRzf9WTUzIDwKGGmiosuXfEgkR9BNjNmP38snneaFgng3psxS5raDmm8WvrHv7GKEUQN0UgYO1cJWgNjcB86lyFnD4UoJsIs-9dmlEWg3HGHfoqADWdaAjCCZA",
+    img: asset("images/products/Zowell Electric Towing Tractor - 1.jpg"),
   },
   {
     id: "stacker-pallet",
     title: "Stacker & Walkie Pallet",
     bg: "bg-slate-100",
-    img: "https://lh3.googleusercontent.com/aida/AEtjO1UAviHuACwQ9jwIQZyOD-nGsqcA2yl8Nz-jCeoHeGWjg0jl0o-U-K5u47kzHX7C8-AhZyL4TMHSvU8TZZ7SP6ASSxzecaEpPLcFcturqbHgCCGgogiGeJ20SauGurbxV1V0M9jNT_PdRvBPIkR5q_AxRXGLObFHnBXLFhCrH36QKmp0667k8NOnh_P2ydOvuy9JvHHx6v-QxpCbEqitpL5j-jHBd9YTpBY8tV8zoFjKj8hNM0n80sP5STc",
+    img: asset("images/products/Zowell Electric Stacker XE Series - 1.jpg"),
   },
   {
     id: "container-handler",
     title: "Heavy Container Handler",
     bg: "bg-slate-100",
-    img: "https://lh3.googleusercontent.com/aida/AEtjO1VAsS7_8AGOhGoj2tSOqvIh1Un30Vuu90UH-121dNqAJ9Idg2mtp8rS2-nyeq3vzp2uLYn4_PhuF0UNUKHpCmvRTzzFxqjHLu4YBTJSBPotfx8rkLUDYPm06qtCzSRu2qKvmk6cRo0DKTfsZbwQddpv4LJW3g9qKNy3VEDLlDVhA41V_4s2FMX1LCrV_y31clMBF9IFZFMvnzTJHaBP-TlFZpBkzxxNDB6OorTj6SPfl-hFFqkP6S_SYIw",
+    img: asset("images/products/Zowell Reach Truck Pantograph RRE 115 - 1.png"),
   },
 ];
 
@@ -263,7 +269,7 @@ export default function Home() {
                 <img
                   alt="Unit Forklift Gudang SewaForklift"
                   className="w-full h-80 sm:h-[400px] object-cover object-center"
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1WLXfbtQDE6oGHBFJn0DvHIq62DyA208paCZ1VH7d6f9wpM_9rGF_HuHOmBZLQlOcuC853rNmOwtdbpVgrtj-gGiEZeBGsJrF6l7ze3TRGiZKvCU0i-SWGV5LJXnUC5PDRzf9WTUzIDwKGGmiosuXfEgkR9BNjNmP38snneaFgng3psxS5raDmm8WvrHv7GKEUQN0UgYO1cJWgNjcB86lyFnD4UoJsIs-9dmlEWg3HGHfoqADWdaAjCCZA"
+                  src={asset("images/products/Zowell Reach Truck FRA - 1.jpg")}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070d1e]/85 via-transparent to-transparent"></div>
               </div>
