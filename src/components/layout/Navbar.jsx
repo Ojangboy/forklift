@@ -22,11 +22,9 @@ export default function Navbar({ currentPage = "home", onNavigate }) {
           className="flex items-center gap-3 group cursor-pointer"
           onClick={() => handleNavClick("home")}
         >
-          <img
-            alt="SewaForklift Logo"
-            className="h-11 w-auto object-contain rounded"
-            src="https://lh3.googleusercontent.com/aida/AEtjO1WruDBx3B-OYCikInvG3lLNwEHXwB31ipW60oAUYZ2lVl1Otu37GxJxY6PqHsMq8RW-2Yfkmfx2j1-qJ1fEdMXvdWOKSG5mPPXHmX7vqXz9O1aXsS_O8CGZGYJ12hflxbtXsGkGR3sSqLqpiRj1yCNZi0bcA9a8hxl8M_b2cMDEfPCi7pi6XBqWzXshATBqLKxl0NpU-R3kz-d-duiWvwxz19I7mnNFMjQB9Q-5H__KaWPJ3IQrKkLrrWY"
-          />
+          <div className="h-10 w-10 rounded-lg bg-[#0b152d] flex items-center justify-center text-[#f97316] shadow-sm">
+            <span className="material-symbols-outlined text-2xl">forklift</span>
+          </div>
           <span className="font-display font-bold text-xl tracking-tight text-[#0b152d] leading-none group-hover:text-[#f97316] transition-colors">
             Sewa<span className="text-[#f97316]">Forklift</span>
           </span>
