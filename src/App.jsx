@@ -309,6 +309,3 @@ export default function App() {
     </div>
   );
 }
-```[cite: 2]
-
-Tinggal *copy-paste* dan timpa isi `App.jsx` kamu dengan kode di atas, lalu *commit* dan *push* ke GitHub.
